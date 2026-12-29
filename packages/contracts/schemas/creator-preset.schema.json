@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstreamclipper.org/schemas/creator-preset.schema.json",
+  "title": "CreatorPreset",
+  "description": "Reusable creator layout preset using normalized coordinates (0.0 to 1.0) and shared rendering rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "templateId",
+    "outputAspectRatio",
+    "outputResolution",
+    "targetFps",
+    "gameplay",
+    "facecam",
+    "logo",
+    "creditPanel",
+    "captions"
+  ],
+  "$defs": {
+    "NormalizedRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "y": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "width": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0 },
+        "height": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "NormalizedPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "y": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "HexColor": {
+      "type": "string",
+      "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+    },
+    "TemplateId": {
+      "type": "string",
+      "enum": [
+        "classic-streamer-9x16",
+        "classic-streamer-pro",
+        "split-vertical-9x16",
+        "facecam-below-9x16",
+        "gameplay-focus-9x16",
+        "reaction-focus-9x16",
+        "gameplay-only-9x16"
+      ]
+    },
+    "CaptionBoxSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "color", "opacity", "paddingPx"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "color": { "$ref": "#/$defs/HexColor" },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "paddingPx": { "type": "integer", "minimum": 0, "maximum": 40 },
+        "borderRadiusPx": { "type": "integer", "minimum": 0, "maximum": 48 },
+        "borderWidthPx": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "borderColor": { "$ref": "#/$defs/HexColor" }
+      }
+    },
+    "CaptionGradientSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "startColor", "endColor", "angleDeg"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "startColor": { "$ref": "#/$defs/HexColor" },
+        "endColor": { "$ref": "#/$defs/HexColor" },
+        "angleDeg": { "type": "number", "minimum": 0.0, "maximum": 360.0 }
+      }
+    },
+    "CaptionShadowSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "color", "offsetX", "offsetY", "blurRadius", "spreadPx", "opacity"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "color": { "$ref": "#/$defs/HexColor" },
+        "offsetX": { "type": "integer", "minimum": -24, "maximum": 24 },
+        "offsetY": { "type": "integer", "minimum": -24, "maximum": 24 },
+        "blurRadius": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "spreadPx": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "CaptionGlowSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "color", "radiusPx", "intensity", "falloff", "bloomLayers", "innerGlow"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "color": { "$ref": "#/$defs/HexColor" },
+        "radiusPx": { "type": "integer", "minimum": 0, "maximum": 40 },
+        "intensity": { "type": "number", "minimum": 0.0, "maximum": 2.0 },
+        "falloff": { "type": "string", "enum": ["smooth", "tight", "bloom"] },
+        "bloomLayers": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "innerGlow": { "type": "boolean" }
+      }
+    },
+    "CaptionUnderlineSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "animated", "color", "thicknessPx"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "animated": { "type": "boolean" },
+        "color": { "$ref": "#/$defs/HexColor" },
+        "thicknessPx": { "type": "integer", "minimum": 1, "maximum": 12 }
+      }
+    },
+    "Resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 128, "maximum": 3840 },
+        "height": { "type": "integer", "minimum": 128, "maximum": 3840 }
+      }
+    }
+  },
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "creatorWorkspaceId": { "type": ["string", "null"] },
+    "templateId": { "$ref": "#/$defs/TemplateId" },
+    "outputAspectRatio": {
+      "type": "string",
+      "enum": ["9:16", "16:9", "1:1"]
+    },
+    "outputResolution": { "$ref": "#/$defs/Resolution" },
+    "targetFps": { "type": "integer", "minimum": 15, "maximum": 120 },
+    "gameplay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fitMode", "blurSigma", "backgroundColor", "opacity"],
+      "properties": {
+        "fitMode": {
+          "type": "string",
+          "enum": ["fill-crop", "blurred-gameplay", "solid-color"]
+        },
+        "sourceBox": { "anyOf": [{ "$ref": "#/$defs/NormalizedRect" }, { "type": "null" }] },
+        "targetBox": { "anyOf": [{ "$ref": "#/$defs/NormalizedRect" }, { "type": "null" }] },
+        "contentFit": {
+          "type": ["string", "null"],
+          "enum": ["cover", "contain", null]
+        },
+        "focusX": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "focusY": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "zoom": { "type": "number", "minimum": 1.0, "maximum": 2.5 },
+        "blurSigma": { "type": "number", "minimum": 1.0, "maximum": 80.0 },
+        "eraseSourceWebcam": { "type": "boolean" },
+        "eraseMarginPx": { "type": "integer", "minimum": 0, "maximum": 40 },
+        "backgroundColor": { "$ref": "#/$defs/HexColor" },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "facecam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "targetBox",
+        "aspectRatio",
+        "borderWidthPx",
+        "borderColor",
+        "borderRadiusPx",
+        "opacity"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "sourceBox": { "anyOf": [{ "$ref": "#/$defs/NormalizedRect" }, { "type": "null" }] },
+        "targetBox": { "$ref": "#/$defs/NormalizedRect" },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["source", "16:9", "4:3", "1:1", "custom"]
+        },
+        "contentFit": {
+          "type": "string",
+          "enum": ["cover", "contain"]
+        },
+        "anchorToGameplay": { "type": "boolean" },
+        "marginRightPx": { "type": ["integer", "null"], "minimum": 0, "maximum": 240 },
+        "marginTopPx": { "type": ["integer", "null"], "minimum": 0, "maximum": 240 },
+        "aspectRatioLock": { "type": "boolean" },
+        "borderWidthPx": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "borderColor": { "$ref": "#/$defs/HexColor" },
+        "borderRadiusPx": { "type": "integer", "minimum": 0, "maximum": 120 },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "position", "widthNorm", "opacity"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "assetPath": { "type": ["string", "null"] },
+        "position": { "$ref": "#/$defs/NormalizedPoint" },
+        "widthNorm": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 0.8 },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "creditPanel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "text",
+        "box",
+        "backgroundColor",
+        "textColor",
+        "accentColor",
+        "borderRadiusPx",
+        "opacity"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "text": { "type": "string", "maxLength": 80 },
+        "subtext": { "type": ["string", "null"], "maxLength": 80 },
+        "box": { "$ref": "#/$defs/NormalizedRect" },
+        "backgroundColor": { "$ref": "#/$defs/HexColor" },
+        "textColor": { "$ref": "#/$defs/HexColor" },
+        "accentColor": { "$ref": "#/$defs/HexColor" },
+        "borderRadiusPx": { "type": "integer", "minimum": 0, "maximum": 64 },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "fontName",
+        "fontSizePx",
+        "primaryColor",
+        "highlightColor",
+        "outlineColor",
+        "outlineWidthPx",
+        "shadowDepthPx",
+        "verticalPosNorm",
+        "marginHorizontalNorm",
+        "uppercase",
+        "maxWordsPerLine",
+        "animationStyle",
+        "opacity"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "fontName": { "type": "string", "minLength": 1 },
+        "fontSizePx": { "type": "integer", "minimum": 16, "maximum": 160 },
+        "primaryColor": { "$ref": "#/$defs/HexColor" },
+        "highlightColor": { "$ref": "#/$defs/HexColor" },
+        "outlineColor": { "$ref": "#/$defs/HexColor" },
+        "outlineWidthPx": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "shadowDepthPx": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "verticalPosNorm": { "type": "number", "minimum": 0.05, "maximum": 0.95 },
+        "marginHorizontalNorm": { "type": "number", "minimum": 0.0, "maximum": 0.35 },
+        "uppercase": { "type": "boolean" },
+        "maxWordsPerLine": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "maxCharsPerCue": { "type": "integer", "minimum": 8, "maximum": 80 },
+        "maxPauseSeconds": { "type": "number", "minimum": 0.1, "maximum": 3.0 },
+        "breakOnSentenceEnd": { "type": "boolean" },
+        "cueHoldMs": { "type": "integer", "minimum": 0, "maximum": 1500 },
+        "fontWeight": { "type": "string", "enum": ["normal", "bold"] },
+        "activePopPercent": { "type": "integer", "minimum": 0, "maximum": 35 },
+        "highlightMode": {
+          "type": ["string", "null"],
+          "enum": ["none", "active_color", "keyword", "karaoke", null]
+        },
+        "box": { "$ref": "#/$defs/CaptionBoxSpec" },
+        "presetId": { "type": ["string", "null"] },
+        "letterSpacingPx": { "type": "number", "minimum": -4.0, "maximum": 24.0 },
+        "lineHeight": { "type": "number", "minimum": 0.85, "maximum": 2.0 },
+        "alignment": { "type": "string", "enum": ["left", "center", "right"] },
+        "positionXNorm": { "type": "number", "minimum": 0.05, "maximum": 0.95 },
+        "regionAnchor": { "type": ["string", "null"], "enum": ["canvas", "gameplay", "lower-matte", "safe-area", null] },
+        "regionOffsetY": { "type": "number", "minimum": -0.5, "maximum": 0.5 },
+        "layerDepth": { "type": "string", "enum": ["above-facecam", "below-facecam"] },
+        "rotationDeg": { "type": "number", "minimum": -45.0, "maximum": 45.0 },
+        "scale": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+        "easing": { "type": "string", "enum": ["linear", "ease-out", "ease-in-out", "spring"] },
+        "innerOutlineWidthPx": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "innerOutlineColor": { "$ref": "#/$defs/HexColor" },
+        "gradient": { "$ref": "#/$defs/CaptionGradientSpec" },
+        "shadow": { "$ref": "#/$defs/CaptionShadowSpec" },
+        "glow": { "$ref": "#/$defs/CaptionGlowSpec" },
+        "underline": { "$ref": "#/$defs/CaptionUnderlineSpec" },
+        "animationStyle": {
+          "type": "string",
+          "enum": [
+            "none",
+            "pop",
+            "highlight",
+            "clean",
+            "keyword-emphasis",
+            "active-word",
+            "bold-editorial",
+            "soft-background",
+            "minimal-subtitle",
+            "karaoke",
+            "fade",
+            "slide",
+            "bounce",
+            "underline"
+          ]
+        },
+        "profanityFilter": { "type": "boolean" },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "open-stream-clipper",
+  "version": "0.1.0-alpha",
+  "description": "Cliporyx — open-source, local-first stream clipping studio and vertical video engine",
+  "author": "Cliporyx",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://github.com/anirudhvwk/cliporyx",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anirudhvwk/cliporyx.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anirudhvwk/cliporyx/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "apps/api",
+    "apps/studio"
+  ],
+  "scripts": {
+    "dev:api": "npm run build --workspace=@open-stream-clipper/contracts && npm run dev --workspace=@open-stream-clipper/api",
+    "dev:studio": "npm run build --workspace=@open-stream-clipper/contracts && npm run dev --workspace=@open-stream-clipper/studio",
+    "build": "npm run build --workspace=@open-stream-clipper/contracts && npm run build --workspace=@open-stream-clipper/api && npm run build --workspace=@open-stream-clipper/studio",
+    "typecheck": "npm run build --workspace=@open-stream-clipper/contracts && npm run typecheck --workspace=@open-stream-clipper/api && npm run typecheck --workspace=@open-stream-clipper/studio",
+    "test:api": "npm run build --workspace=@open-stream-clipper/contracts && npm run test --workspace=@open-stream-clipper/api",
+    "test:studio": "npm run build --workspace=@open-stream-clipper/contracts && npm run test --workspace=@open-stream-clipper/studio"
+  }
+}

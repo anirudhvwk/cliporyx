@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstreamclipper.org/schemas/clip-request.schema.json",
+  "title": "ClipRequest",
+  "description": "Unified clip request inbox record shared across chat triggers, Studio, Desktop, and MCP.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "sourcePlatform",
+    "sourceRef",
+    "startSeconds",
+    "endSeconds",
+    "durationSeconds",
+    "creatorWorkspaceId",
+    "presetId",
+    "status",
+    "approvalStatus",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "requestId": { "type": "string", "minLength": 1 },
+    "sourcePlatform": {
+      "type": "string",
+      "enum": ["local", "youtube", "twitch", "kick", "studio", "desktop", "mcp", "manual"]
+    },
+    "sourceRef": { "type": "string", "minLength": 1 },
+    "startSeconds": { "type": "number", "minimum": 0.0 },
+    "endSeconds": { "type": "number", "exclusiveMinimum": 0.0 },
+    "durationSeconds": { "type": "number", "exclusiveMinimum": 0.0 },
+    "requester": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "displayName": { "type": ["string", "null"] },
+        "role": { "type": ["string", "null"] }
+      }
+    },
+    "creatorWorkspaceId": { "type": "string", "minLength": 1 },
+    "presetId": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["NEW_REQUEST", "QUEUED", "PROCESSING", "READY_FOR_REVIEW", "APPROVED", "DELIVERED"]
+    },
+    "outputLocation": { "type": ["string", "null"] },
+    "approvalStatus": {
+      "type": "string",
+      "enum": ["PENDING", "CHANGES_REQUESTED", "APPROVED", "REJECTED"]
+    },
+    "assignedEditorId": { "type": ["string", "null"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

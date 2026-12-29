@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osc-contracts"
+version = "0.1.0"
+description = "Canonical Pydantic v2 contract models for Cliporyx."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.10,<3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

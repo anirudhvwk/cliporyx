@@ -1,0 +1,17 @@
+name: Feature Request
+description: Propose an open-source enhancement aligned with local-first editing
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary & Creator Use Case
+      description: Describe the workflow improvement and why it fits Cliporyx's local-first MIT design.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Offline / Privacy Impact
+      description: Does this run locally, or require explicit opt-in consent?

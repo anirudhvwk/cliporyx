@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a reproducible bug in Cliporyx (local API, Web Studio, or Python engine)
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the issue using synthetic details only. Do **not** attach API keys, private `.db` files, or unreleased/copyrighted stream recordings.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Launch Mode
+      options:
+        - Start-Cliporyx.cmd (V1 Default)
+        - Start-Cliporyx-Reference.cmd (Experimental V2 + Reference)
+        - Development / CLI (osc-engine)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Node, Python & FFmpeg Versions
+      placeholder: "Windows 11, Node 22.14, Python 3.12, FFmpeg 7.x (NVENC/x264)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact actions in Studio, API request, or CLI flags used.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy Checklist
+      options:
+        - label: I confirm this report contains no API keys, secrets, or private user media/transcripts.
+          required: true

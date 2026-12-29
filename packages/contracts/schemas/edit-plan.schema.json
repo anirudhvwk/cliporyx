@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstreamclipper.org/schemas/edit-plan.schema.json",
+  "title": "EditPlan",
+  "description": "Structured editable timeline & AI/deterministic editing directives processed by osc-engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "intensity",
+    "removeDeadSpace",
+    "keepSegments",
+    "zoomEvents",
+    "speedSegments",
+    "colorGrade",
+    "audio",
+    "recommendation"
+  ],
+  "properties": {
+    "policyVersion": { "type": "string" },
+    "policyEvidence": { "type": "array", "items": { "type": "string" } },
+    "sourceAttribution": { "type": "string", "enum": ["source-baked", "cliporyx-generated", "mixed", "unverified"] },
+    "userOverrides": { "type": "array", "items": { "type": "string" } },
+    "reactionBackground": { "type": "string", "enum": ["context", "blurred-camera"] },
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "intensity": { "type": "string", "enum": ["restrained", "balanced", "energetic"] },
+    "removeDeadSpace": { "type": "boolean" },
+    "keepSegments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["startSeconds", "endSeconds", "reason", "transitionOut", "transitionDurationSeconds"],
+        "properties": {
+          "startSeconds": { "type": "number", "minimum": 0.0 },
+          "endSeconds": { "type": "number", "exclusiveMinimum": 0.0 },
+          "reason": { "type": "string" },
+          "transitionOut": { "type": "string", "enum": ["none", "fade", "crossfade"] },
+          "transitionDurationSeconds": { "type": "number", "minimum": 0.0, "maximum": 0.6 },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    },
+    "zoomEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["startSeconds", "endSeconds", "target", "scale", "anchorX", "anchorY", "easing", "reason"],
+        "properties": {
+          "startSeconds": { "type": "number", "minimum": 0.0 },
+          "endSeconds": { "type": "number", "exclusiveMinimum": 0.0 },
+          "target": { "type": "string", "enum": ["gameplay", "facecam"] },
+          "scale": { "type": "number", "minimum": 1.0, "maximum": 1.5 },
+          "anchorX": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "anchorY": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "easing": { "type": "string", "enum": ["linear", "ease-in-out", "spring"] },
+          "reason": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "speedSegments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["startSeconds", "endSeconds", "rate", "reason"],
+        "properties": {
+          "startSeconds": { "type": "number", "minimum": 0.0 },
+          "endSeconds": { "type": "number", "exclusiveMinimum": 0.0 },
+          "rate": { "type": "number", "minimum": 0.65, "maximum": 1.5 },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "protectedHudRegions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["x", "y", "width", "height"],
+        "properties": {
+          "x": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "y": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "width": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0 },
+          "height": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    },
+    "sfxEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timeSeconds", "kind", "label", "volumeDb", "reason"],
+        "properties": {
+          "timeSeconds": { "type": "number", "minimum": 0.0 },
+          "kind": { "type": "string", "enum": ["whoosh", "pop", "riser", "impact"] },
+          "label": { "type": "string" },
+          "volumeDb": { "type": "number", "minimum": -36.0, "maximum": 0.0 },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "colorGrade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "brightness", "contrast", "saturation", "gamma"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "brightness": { "type": "number", "minimum": -0.3, "maximum": 0.3 },
+        "contrast": { "type": "number", "minimum": 0.7, "maximum": 1.5 },
+        "saturation": { "type": "number", "minimum": 0.5, "maximum": 1.6 },
+        "gamma": { "type": "number", "minimum": 0.7, "maximum": 1.5 }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["normalizeLoudness", "targetLufs", "musicTrackPath", "musicVolumeDb", "duckMusicUnderSpeech"],
+      "properties": {
+        "normalizeLoudness": { "type": "boolean" },
+        "targetLufs": { "type": "number", "minimum": -24.0, "maximum": -9.0 },
+        "musicTrackPath": { "type": ["string", "null"] },
+        "musicVolumeDb": { "type": "number", "minimum": -36.0, "maximum": 0.0 },
+        "duckMusicUnderSpeech": { "type": "boolean" }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "providerUsed",
+        "modelUsed",
+        "externalTransferAllowed",
+        "intensity",
+        "recommendedTemplateId",
+        "recommendedCaptionPresetId",
+        "recommendedCaptionVerticalPosNorm",
+        "emphasisWordIndicesByCue",
+        "rationale",
+        "fallbackReason"
+      ],
+      "properties": {
+        "providerUsed": { "type": "string", "enum": ["local-deterministic", "gemini-api", "openai-compatible"] },
+        "modelUsed": { "type": "string" },
+        "externalTransferAllowed": { "type": "boolean" },
+        "intensity": { "type": "string", "enum": ["restrained", "balanced", "energetic"] },
+        "recommendedTemplateId": { "type": "string" },
+        "recommendedCaptionPresetId": { "type": "string" },
+        "recommendedCaptionVerticalPosNorm": { "type": "number", "minimum": 0.1, "maximum": 0.92 },
+        "emphasisWordIndicesByCue": { "type": "object" },
+        "rationale": { "type": "string" },
+        "fallbackReason": { "type": ["string", "null"] },
+        "capabilityMode": { "type": "string", "enum": ["local-deterministic-av", "text-and-metadata-only", "sampled-frame-multimodal"] },
+        "hudProtectionApplied": { "type": "boolean" },
+        "hudProtectionNotes": { "type": "string" },
+        "requestedModel": { "type": ["string", "null"] },
+        "reportedModel": { "type": ["string", "null"] },
+        "reportedProvider": { "type": ["string", "null"] },
+        "routingStrategy": { "type": ["string", "null"] },
+        "circuitState": { "type": ["string", "null"] },
+        "cacheHit": { "type": "boolean" },
+        "attemptsMade": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

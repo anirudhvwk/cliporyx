@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstreamclipper.org/schemas/job-progress-event.schema.json",
+  "title": "JobProgressEvent",
+  "description": "NDJSON event emitted by osc-engine on stdout during clip processing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jobId", "stage", "percent", "message"],
+  "properties": {
+    "jobId": { "type": "string", "minLength": 1 },
+    "stage": {
+      "type": "string",
+      "enum": ["probing", "preparing", "rendering", "verifying", "completed", "failed"]
+    },
+    "percent": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+    "message": { "type": "string" },
+    "outputPath": { "type": ["string", "null"] },
+    "errorCode": { "type": ["string", "null"] }
+  }
+}

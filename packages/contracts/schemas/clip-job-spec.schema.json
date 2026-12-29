@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstreamclipper.org/schemas/clip-job-spec.schema.json",
+  "title": "ClipJobSpec",
+  "description": "Execution specification passed to the Python clipping engine to render a clip.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "inputPath",
+    "outputPath",
+    "startSeconds",
+    "preset",
+    "cueTimeBase",
+    "captionCues",
+    "encoding"
+  ],
+  "$defs": {
+    "CaptionKeyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeNorm"],
+      "properties": {
+        "timeNorm": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "opacity": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "scale": { "type": ["number", "null"], "minimum": 0.5, "maximum": 2.5 },
+        "offsetY": { "type": ["number", "null"], "minimum": -120.0, "maximum": 120.0 }
+      }
+    },
+    "CaptionWord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startSeconds", "endSeconds", "word"],
+      "properties": {
+        "startSeconds": { "type": "number", "minimum": 0.0 },
+        "endSeconds": { "type": "number", "minimum": 0.0 },
+        "word": { "type": "string", "minLength": 1 },
+        "color": { "type": ["string", "null"], "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$" },
+        "fontSizeScale": { "type": ["number", "null"], "minimum": 0.5, "maximum": 2.5 },
+        "opacity": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "emphasis": { "type": ["boolean", "null"] },
+        "underline": { "type": ["boolean", "null"] },
+        "motionEffect": { "type": ["string", "null"], "enum": ["none", "pop", "fade", "slide", "bounce", null] },
+        "keyframes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CaptionKeyframe" }
+        }
+      }
+    },
+    "CaptionCue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startSeconds", "endSeconds", "text"],
+      "properties": {
+        "startSeconds": { "type": "number", "minimum": 0.0 },
+        "endSeconds": { "type": "number", "minimum": 0.0 },
+        "text": { "type": "string" },
+        "emphasisWords": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "presetId": { "type": ["string", "null"] },
+        "colorOverride": { "type": ["string", "null"] },
+        "confidence": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "needsReview": { "type": "boolean" },
+        "reviewReason": { "type": ["string", "null"] },
+        "words": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CaptionWord" }
+        }
+      }
+    },
+    "EncodingSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["encoder", "preset", "crf", "audioBitrateKbps", "audioSampleRateHz"],
+      "properties": {
+        "encoder": { "type": "string", "enum": ["auto", "h264_nvenc", "libx264"] },
+        "preset": { "type": "string", "enum": ["fast", "medium", "slow"] },
+        "crf": { "type": "integer", "minimum": 0, "maximum": 51 },
+        "audioBitrateKbps": { "type": "integer", "minimum": 64, "maximum": 320 },
+        "audioSampleRateHz": { "type": "integer", "enum": [44100, 48000] }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "jobId": { "type": "string", "minLength": 1 },
+    "inputPath": { "type": "string", "minLength": 1 },
+    "outputPath": { "type": "string", "minLength": 1 },
+    "startSeconds": { "type": "number", "minimum": 0.0 },
+    "endSeconds": { "type": ["number", "null"], "exclusiveMinimum": 0.0 },
+    "preset": { "$ref": "creator-preset.schema.json" },
+    "cueTimeBase": { "type": "string", "enum": ["clip", "source"] },
+    "captionCues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CaptionCue" }
+    },
+    "editPlan": {
+      "anyOf": [{ "$ref": "edit-plan.schema.json" }, { "type": "null" }]
+    },
+    "encoding": { "$ref": "#/$defs/EncodingSpec" },
+    "metadata": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "requestId": { "type": ["string", "null"] },
+        "creatorWorkspaceId": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

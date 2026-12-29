@@ -1,0 +1,99 @@
+{
+  "version": "2.0.0",
+  "scope": "persistent editorial decision policy",
+  "status": "experimental runtime policy; owner approval pending",
+  "owner_preferences": {
+    "pubg": [
+      "strong hooks",
+      "complete clutches and fights",
+      "suspense",
+      "exceptional gameplay",
+      "energetic speech",
+      "engaging conversation",
+      "meaningful payoff"
+    ],
+    "reactions": [
+      "preserve successful reaction detection and event context",
+      "do not attribute source-baked edits to Cliporyx"
+    ],
+    "round_finish": [
+      "retain liked zoom in/out",
+      "sharp extracted facecam",
+      "smooth easing",
+      "soft ambient shadows"
+    ],
+    "gameplay_only": [
+      "subtle adaptive zoom",
+      "centered gameplay",
+      "blurred contextual fill",
+      "optional centered caption below gameplay"
+    ],
+    "normal_facecam": [
+      "right-side sharp camera",
+      "natural proportions",
+      "soft shadow",
+      "centered zoomed gameplay"
+    ],
+    "reaction_facecam": [
+      "enlarge only when justified",
+      "smooth transition",
+      "restore normal camera",
+      "suppress duplicate"
+    ],
+    "formats": [
+      "9:16",
+      "1:1"
+    ],
+    "captions": [
+      "professional, prominent, accurate, naturally animated and movable",
+      "inside or below gameplay",
+      "avoid duplicate burned text",
+      "omit when unnecessary"
+    ],
+    "square": [
+      "top-center sharp facecam",
+      "full-width sharp gameplay beneath camera",
+      "source-matched blurred background",
+      "useful speech captions centered immediately below gameplay",
+      "initial caption center 0.835, bounded by gameplay edge, caption size and safe area",
+      "preserve HUD, soft shadow, reaction transitions and manual overrides",
+      "never render review annotations as caption backgrounds"
+    ]
+  },
+  "policy": {
+    "continuity": "Do not end mid-fight, mid-speech, mid-heal or before payoff. Group by same match, map, player and event unless a motivated transition is explicit.",
+    "zoom": "Optional and evidence-led. Protect HUD and preserve user overrides.",
+    "camera": "Use a verified disjoint crop for both foreground and blur; otherwise retain original camera once and flag review.",
+    "captions": "Use only when useful and check burned-in text. Mark uncertain ASR for review.",
+    "layout": "Independent recipes for native 9:16 and 1:1. Keep gameplay, camera and caption positioning independently editable.",
+    "attribution": "Plan generation is not proof of rendered editing. Source-baked status is unverified until matched source/output review.",
+    "approval": "Technical decode and automated QC never equal artistic approval.",
+    "highlight": "Prefer supported early hooks and complete payoffs; weak evidence is not a confirmed clutch."
+  },
+  "consumer_contract": {
+    "ai_director": "Generate evidence-backed structured EditPlan proposals and retain owner overrides.",
+    "deterministic_fallback": "Apply same continuity, ROI, HUD and optional-zoom constraints, with empty zoom list absent evidence.",
+    "surprise_me": "Rank grouped candidates by narrative and present editable plans.",
+    "ai_assisted": "Expose plan decisions and evidence for adjustment.",
+    "manual_studio": "Load persistent policy defaults while preserving explicit project edits."
+  },
+  "layout_recipes": {
+    "square": {
+      "gameplay": {
+        "x": 0,
+        "y": 0.22,
+        "width": 1,
+        "height": 0.5625
+      },
+      "facecam": {
+        "x": 0.335,
+        "y": 0.02,
+        "width": 0.33,
+        "height": 0.185
+      },
+      "caption_center": 0.835,
+      "safe_inset": 0.06,
+      "caption_gap": 0.012
+    }
+  }
+}

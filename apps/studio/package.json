@@ -1,0 +1,32 @@
+{
+  "name": "@open-stream-clipper/studio",
+  "version": "0.1.0-alpha",
+  "description": "Cliporyx Web Studio editor and review console",
+  "author": "Cliporyx",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@open-stream-clipper/contracts": "*",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "31.3.0",
+    "typescript": "^5.7.3",
+    "vitest": "5.1.2"
+  }
+}

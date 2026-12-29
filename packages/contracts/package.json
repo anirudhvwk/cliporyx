@@ -1,0 +1,26 @@
+{
+  "name": "@open-stream-clipper/contracts",
+  "version": "0.1.0",
+  "description": "Canonical TypeScript & JSON Schema contracts for Cliporyx",
+  "author": "Cliporyx",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./domain": {
+      "types": "./dist/domain.d.ts",
+      "default": "./dist/domain.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

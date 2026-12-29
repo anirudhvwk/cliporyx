@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osc-engine"
+version = "0.1.0"
+description = "Shared Python + FFmpeg vertical stream clipping engine for Cliporyx."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+  "osc-contracts",
+  "pillow>=11.0,<13.0",
+  "numpy>=2.1,<3.0",
+  "opencv-python-headless>=4.10,<5.0",
+  "faster-whisper>=1.1.0,<2.0",
+]
+
+[project.scripts]
+osc-engine = "osc_engine.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<10.0",
+  "jsonschema>=4.23,<5.0",
+]
+
+[tool.uv.sources]
+osc-contracts = { path = "../../packages/contracts/python", editable = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.package-data]
+osc_engine = ["interface_ocr.ps1", "resources/*.json"]

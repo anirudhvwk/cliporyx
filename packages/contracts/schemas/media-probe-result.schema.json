@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstreamclipper.org/schemas/media-probe-result.schema.json",
+  "title": "MediaProbeResult",
+  "description": "Structured media inspection output returned by the Python ffprobe wrapper.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "path",
+    "formatName",
+    "durationSeconds",
+    "sizeBytes",
+    "hasVideo",
+    "hasAudio",
+    "isVariableFrameRate",
+    "videoStreams",
+    "audioStreams"
+  ],
+  "$defs": {
+    "VideoStreamInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "codecName", "width", "height", "avgFps", "rFps"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "codecName": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "pixFmt": { "type": ["string", "null"] },
+        "avgFps": { "type": "number", "minimum": 0.0 },
+        "rFps": { "type": "number", "minimum": 0.0 }
+      }
+    },
+    "AudioStreamInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "codecName", "sampleRateHz", "channels"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "codecName": { "type": "string" },
+        "sampleRateHz": { "type": "integer", "minimum": 0 },
+        "channels": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "path": { "type": "string" },
+    "formatName": { "type": "string" },
+    "durationSeconds": { "type": "number", "minimum": 0.0 },
+    "sizeBytes": { "type": "integer", "minimum": 0 },
+    "bitRateBps": { "type": ["integer", "null"], "minimum": 0 },
+    "hasVideo": { "type": "boolean" },
+    "hasAudio": { "type": "boolean" },
+    "isVariableFrameRate": { "type": "boolean" },
+    "videoStreams": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/VideoStreamInfo" }
+    },
+    "audioStreams": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/AudioStreamInfo" }
+    }
+  }
+}
